@@ -68,7 +68,7 @@ def main() -> None:
         buf.seek(0)
         x, sr = sf.read(buf, dtype="float32")
         size = write(ident, to_16k(x, sr))
-        items.append({"id": ident, "title": "AI voice", "kind": "ai", "file": f"examples/{ident}.flac", "credit": "Piper TTS (MIT) with the en_GB alba voice (CC BY 4.0, CSTR, University of Edinburgh)", "seconds": round(len(x) / sr, 1), "bytes": size})
+        items.append({"id": ident, "title": "AI voice " + ident[-1], "kind": "ai", "file": f"examples/{ident}.flac", "credit": "Piper TTS (MIT) with the en_GB alba voice (CC BY 4.0, CSTR, University of Edinburgh)", "seconds": round(len(x) / sr, 1), "bytes": size})
 
     (OUT / "examples.json").write_text(json.dumps({"examples": items}, indent=2), encoding="utf-8")
     print(f"{len(items)} clips, {sum(i['bytes'] for i in items) / 1024:.0f} KB")

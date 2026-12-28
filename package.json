@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "description": "Static, fully client-side web tool that estimates whether a voice sounds natural or AI-polished (UTMOS, Distill-MOS, DNSMOS).",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "build": "node scripts/build-site.mjs",
+    "preview": "node scripts/dev-server.mjs --dist --base=/AISpeechDetector/",
     "models": "python tools/build_models.py",
     "test": "node --test tests/unit",
-    "test:integration": "node --test tests/integration",
-    "test:e2e": "playwright test"
+    "test:integration": "node --test tests/integration"
   },
   "dependencies": {
     "onnxruntime-web": "1.31.1"

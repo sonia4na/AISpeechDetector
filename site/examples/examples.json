@@ -29,7 +29,7 @@
     },
     {
       "id": "ai-voice-1",
-      "title": "AI voice",
+      "title": "AI voice 1",
       "kind": "ai",
       "file": "examples/ai-voice-1.flac",
       "credit": "Piper TTS (MIT) with the en_GB alba voice (CC BY 4.0, CSTR, University of Edinburgh)",
@@ -38,7 +38,7 @@
     },
     {
       "id": "ai-voice-2",
-      "title": "AI voice",
+      "title": "AI voice 2",
       "kind": "ai",
       "file": "examples/ai-voice-2.flac",
       "credit": "Piper TTS (MIT) with the en_GB alba voice (CC BY 4.0, CSTR, University of Edinburgh)",

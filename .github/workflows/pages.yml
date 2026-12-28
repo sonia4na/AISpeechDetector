@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+# One-time setup: repository Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      # The ONNX models are build artifacts (not in git). Reuse them while their build inputs are unchanged.
+      - name: Restore models
+        id: models
+        uses: actions/cache@v4
+        with:
+          path: build/models
+          key: models-${{ hashFiles('tools/build_models.py', 'tools/export_distillmos.py', 'tools/quantize_utmos.py', 'tools/models.lock.json', 'tools/requirements.txt') }}
+
+      - uses: actions/setup-python@v5
+        if: steps.models.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.11'
+      - name: Build models
+        if: steps.models.outputs.cache-hit != 'true'
+        run: |
+          pip install torch==2.1.2 torchaudio==2.1.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r tools/requirements.txt
+          python tools/build_models.py --strict
+
+      - run: node scripts/build-site.mjs --require-models
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

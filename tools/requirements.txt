@@ -3,6 +3,6 @@
 numpy<2
 scipy
 soundfile
-onnx>=1.16
-onnxruntime>=1.18
+onnx==1.24.0
+onnxruntime==1.32.0
 distillmos==0.9.1

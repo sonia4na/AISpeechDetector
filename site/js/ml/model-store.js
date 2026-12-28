@@ -36,19 +36,24 @@ export async function loadModel(entry, baseUrl, onProgress = () => {}) {
     await cache.delete(url);
   }
 
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Could not download ${entry.file} (HTTP ${res.status})`);
   const total = entry.bytes;
   const bytes = new Uint8Array(total);
   let loaded = 0;
-  const reader = res.body.getReader();
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (loaded + value.length > total) throw new Error(`${entry.file} is larger than expected`);
-    bytes.set(value, loaded);
-    loaded += value.length;
-    onProgress(loaded, total, false);
+  // Large models are published as several parts (each well under 100 MB) and reassembled here.
+  const parts = entry.parts ?? [{ file: entry.file, bytes: entry.bytes }];
+  for (const part of parts) {
+    const partUrl = `${new URL(part.file, baseUrl).href}?v=${entry.sha256.slice(0, 12)}`;
+    const res = await fetch(partUrl);
+    if (!res.ok) throw new Error(`Could not download ${part.file} (HTTP ${res.status})`);
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (loaded + value.length > total) throw new Error(`${entry.file} is larger than expected`);
+      bytes.set(value, loaded);
+      loaded += value.length;
+      onProgress(loaded, total, false);
+    }
   }
   if (loaded !== total) throw new Error(`${entry.file} download was incomplete (${loaded} of ${total} bytes)`);
   const digest = hex(await crypto.subtle.digest('SHA-256', bytes));
