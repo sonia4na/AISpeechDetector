@@ -1,0 +1,21 @@
+{
+  "utmos22_strong": {
+    "url": "https://huggingface.co/OpenVoiceOS-Model-Exports/utmos-onnx/resolve/main/utmos22_strong.onnx",
+    "sha256": "ece7ddb0999d0f12ffe8d7586b3618b8b6fa89269b5152288e4440d686409f69",
+    "bytes": 411462406,
+    "license": "MIT",
+    "origin": "UTMOS22 strong learner (sarulab-speech/UTMOS22), ONNX export by OpenVoiceOS"
+  },
+  "dnsmos_sig_bak_ovr": {
+    "url": "https://raw.githubusercontent.com/microsoft/DNS-Challenge/master/DNSMOS/DNSMOS/sig_bak_ovr.onnx",
+    "sha256": "269fbebdb513aa23cddfbb593542ecc540284a91849ac50516870e1ac78f6edd",
+    "bytes": 1157965,
+    "license": "CC-BY-4.0",
+    "origin": "Microsoft DNS-Challenge DNSMOS P.835"
+  },
+  "distillmos": {
+    "pip": "distillmos==0.9.1",
+    "license": "MIT",
+    "origin": "microsoft/Distill-MOS (ConvTransformerSQAModel v7), exported by tools/export_distillmos.py"
+  }
+}

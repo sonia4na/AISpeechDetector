@@ -1,0 +1,8 @@
+# Model build pipeline (CPU only). Install torch separately, e.g.
+#   pip install torch==2.1.2 torchaudio==2.1.2 --index-url https://download.pytorch.org/whl/cpu
+numpy<2
+scipy
+soundfile
+onnx>=1.16
+onnxruntime>=1.18
+distillmos==0.9.1
