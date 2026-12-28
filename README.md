@@ -32,7 +32,7 @@ Model files are verified against a SHA-256 hash before use, and the "Delete down
 
 ## Develop
 
-Requires Node.js 20+.
+Requires Node.js 22+.
 
 ```bash
 npm ci
