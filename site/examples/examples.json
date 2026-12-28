@@ -1,0 +1,49 @@
+{
+  "examples": [
+    {
+      "id": "human-reading-1",
+      "title": "Audiobook reader",
+      "kind": "human",
+      "file": "examples/human-reading-1.flac",
+      "credit": "LibriSpeech (CC BY 4.0), LibriVox volunteer reader",
+      "seconds": 4.8,
+      "bytes": 93701
+    },
+    {
+      "id": "human-reading-2",
+      "title": "Another audiobook reader",
+      "kind": "human",
+      "file": "examples/human-reading-2.flac",
+      "credit": "LibriSpeech (CC BY 4.0), LibriVox volunteer reader",
+      "seconds": 7.1,
+      "bytes": 132047
+    },
+    {
+      "id": "human-phone",
+      "title": "Phone call",
+      "kind": "phone",
+      "file": "examples/human-phone.flac",
+      "credit": "PolyAI MINDS-14 (CC BY 4.0), 8 kHz telephone recording",
+      "seconds": 5.9,
+      "bytes": 66745
+    },
+    {
+      "id": "ai-voice-1",
+      "title": "AI voice",
+      "kind": "ai",
+      "file": "examples/ai-voice-1.flac",
+      "credit": "Piper TTS (MIT) with the en_GB alba voice (CC BY 4.0, CSTR, University of Edinburgh)",
+      "seconds": 7.4,
+      "bytes": 138636
+    },
+    {
+      "id": "ai-voice-2",
+      "title": "AI voice",
+      "kind": "ai",
+      "file": "examples/ai-voice-2.flac",
+      "credit": "Piper TTS (MIT) with the en_GB alba voice (CC BY 4.0, CSTR, University of Edinburgh)",
+      "seconds": 7.2,
+      "bytes": 138969
+    }
+  ]
+}

@@ -40,6 +40,8 @@ test('mixed signals: low naturalness with clean background', () => {
 test('notes: clipping and model disagreement', () => {
   assert.ok(run({}, { clippingPct: 3 }).notes.some((n) => n.includes('clipped')));
   assert.ok(run({ utmos: 3.9, distill: 4.7 }).notes.some((n) => n.includes('disagree')));
+  // Neighbouring bands (natural vs very clean) are normal model noise, not a disagreement.
+  assert.ok(!run({ utmos: 3.9, distill: 4.55 }).notes.some((n) => n.includes('disagree')));
 });
 
 test('aggregate averages chunks and tolerates missing models', () => {

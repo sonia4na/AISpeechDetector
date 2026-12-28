@@ -90,8 +90,9 @@ export function decide(config, { scores, features, depth }) {
 
   if (tier === 'quick') notes.push(config.reasons.quickConfidence);
   if (tier === 'thorough' && scores.distill != null) {
+    const order = ['low', 'natural', 'very-clean', 'ai-like'];
     const quickId = band(scores.distill, config.thresholds.quick);
-    if ((quickId === 'ai-like') !== (id === 'ai-like')) {
+    if (Math.abs(order.indexOf(quickId) - order.indexOf(id)) >= 2) {
       notes.push(fill(config.reasons.disagree, { quick: config.verdicts[quickId].label, deep: config.verdicts[id].label }));
     }
   }

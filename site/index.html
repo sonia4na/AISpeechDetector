@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Voice Check – does this voice sound natural?</title>
+  <meta name="description" content="Check privately in your browser whether a voice recording sounds natural or AI-polished. Nothing is uploaded.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M6 16h2m3-5v10m3-8v6m3-9v12m3-8v4m3-2h2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      <span>AI Voice Check</span>
+    </div>
+    <a class="top-link" href="https://github.com/sonia4na/AISpeechDetector">GitHub</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Does this voice sound natural?</h1>
+      <p>Drop in a recording and a small model listens for you. It tells you whether the voice sounds like a natural recording or an AI-polished one. Everything runs on your device and nothing is uploaded.</p>
+    </section>
+
+    <div id="banner" class="banner" role="alert" hidden></div>
+
+    <section class="card" aria-labelledby="pick-title">
+      <h2 id="pick-title" class="sr-only">Choose audio</h2>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-describedby="drop-hint">
+        <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12L7.5 7.5M12 3l4.5 4.5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="drop-title">Drop an audio file here</p>
+        <p id="drop-hint" class="drop-sub">or click to browse. You can also paste audio. MP3, WAV, M4A, OGG, FLAC, WebM and video files work.</p>
+      </div>
+      <input id="file" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.opus,.flac,.webm,.aac" hidden>
+
+      <div class="row">
+        <button id="record" class="btn" type="button"><span class="rec-dot" aria-hidden="true"></span><span id="record-label">Record with microphone</span></button>
+        <div class="examples"><span class="examples-label">Or try an example:</span><span id="examples" class="chips"></span></div>
+      </div>
+
+      <fieldset class="seg">
+        <legend>How careful should the check be?</legend>
+        <label class="seg-opt"><input type="radio" name="depth" value="quick" checked>
+          <span class="seg-title">Quick</span><span class="seg-sub" id="hint-quick">Fast first look</span></label>
+        <label class="seg-opt"><input type="radio" name="depth" value="thorough">
+          <span class="seg-title">Thorough</span><span class="seg-sub" id="hint-thorough">Most reliable, bigger download</span></label>
+      </fieldset>
+    </section>
+
+    <section id="session" class="card" hidden aria-label="Analysis">
+      <div class="file-head">
+        <div class="file-title"><strong id="file-name"></strong><span id="file-meta" class="muted"></span></div>
+        <button id="clear" class="btn ghost" type="button">Choose another</button>
+      </div>
+      <div class="wave-wrap"><canvas id="wave" aria-hidden="true"></canvas></div>
+      <audio id="player" controls preload="metadata"></audio>
+
+      <div id="ready" class="ready" hidden>
+        <button id="analyze" class="btn primary" type="button">Analyze</button>
+      </div>
+
+      <div id="progress" class="progress" hidden>
+        <ol class="steps">
+          <li data-step="read"><span class="step-label">Read the audio</span><span class="step-detail"></span></li>
+          <li data-step="models"><span class="step-label">Get the models</span><span class="step-detail"></span></li>
+          <li data-step="listen"><span class="step-label">Listen to the voice</span><span class="step-detail"></span></li>
+          <li data-step="decide"><span class="step-label">Work out the result</span><span class="step-detail"></span></li>
+        </ol>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><div id="bar-fill"></div></div>
+        <button id="cancel" class="btn ghost" type="button">Cancel</button>
+      </div>
+
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Runs entirely in your browser. Audio never leaves your device. Models: <a href="https://github.com/sarulab-speech/UTMOS22">UTMOS</a>, <a href="https://github.com/microsoft/DNS-Challenge">DNSMOS</a> and <a href="https://github.com/microsoft/Distill-MOS">Distill-MOS</a>, run with <a href="https://onnxruntime.ai/">ONNX Runtime Web</a>. See <a href="https://github.com/sonia4na/AISpeechDetector/blob/main/NOTICE.md">licences</a>.</p>
+    <p><button id="clear-cache" class="link-btn" type="button">Delete downloaded models</button></p>
+  </footer>
+</body>
+</html>
