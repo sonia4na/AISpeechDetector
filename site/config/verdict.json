@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "thresholds": {
+    "thorough": { "metric": "utmos", "aiLike": 4.3, "veryClean": 4.1, "low": 3.2 },
+    "quick": { "metric": "distill", "aiLike": 4.65, "veryClean": 4.5, "low": 3.6 }
+  },
+  "reliability": {
+    "minVoicedSeconds": 3,
+    "hardMinVoicedSeconds": 1.5,
+    "noisyBak": 2.8,
+    "narrowbandDb": -45,
+    "clippingPct": 1
+  },
+  "mixedSignals": { "distillBelow": 3.7, "bakAtLeast": 3.8 },
+  "verdicts": {
+    "cant-tell": {
+      "icon": "⚪",
+      "label": "Can't tell",
+      "tone": "neutral",
+      "headline": "This recording can't be judged reliably.",
+      "summary": "The quality models were trained on clean wideband speech, so on this kind of recording their scores say more about the recording than about the voice."
+    },
+    "mixed": {
+      "icon": "🟠",
+      "label": "Mixed signals",
+      "tone": "warn",
+      "headline": "The signals disagree.",
+      "summary": "The overall naturalness is low even though background noise is almost absent. That pattern is typical of robotic or heavily processed speech, but it also appears in some unusual recordings. Treat this as a hint, not a verdict."
+    },
+    "low": {
+      "icon": "⚪",
+      "label": "Low quality",
+      "tone": "neutral",
+      "headline": "Too degraded to tell.",
+      "summary": "The score is low, which usually means a poor recording (phone line, room echo, compression, noise). Modern AI voices are rarely this rough, so a low score does not point to AI."
+    },
+    "ai-like": {
+      "icon": "🤖",
+      "label": "AI-like polish",
+      "tone": "ai",
+      "headline": "Unusually clean and consistent.",
+      "summary": "The score is in the range that neural text-to-speech systems typically reach. Some professionally recorded human voices also score this high, so this is a hint, not proof."
+    },
+    "very-clean": {
+      "icon": "🟡",
+      "label": "Very clean",
+      "tone": "warn",
+      "headline": "Studio-clean, could be either.",
+      "summary": "The recording is very clean. Studio-quality human voices and modern AI voices both land here."
+    },
+    "natural": {
+      "icon": "🟢",
+      "label": "Sounds natural",
+      "tone": "ok",
+      "headline": "Sounds like a natural recording.",
+      "summary": "Nothing stands out as artificially polished. That does not prove the speaker is human, because high-quality voice clones can pass this kind of check."
+    }
+  },
+  "reasons": {
+    "tooShort": "Only {seconds} s of speech found. Use at least {min} s for a meaningful result.",
+    "veryShort": "Only {seconds} s of speech found, which is too short to judge.",
+    "narrowband": "The audio is telephone-band (almost nothing above 4 kHz). The models were not trained for that.",
+    "noisy": "Heavy background noise (noise score {bak} of 5).",
+    "clipping": "{pct}% of samples are clipped, so the audio is distorted.",
+    "low": "The score ({score}) is in the range of phone, meeting or noisy recordings rather than studio speech.",
+    "mixed": "Naturalness is low ({distill}) while background noise is very low ({bak} of 5).",
+    "aiLike": "{model} score {score} is at or above {threshold}, which is where most neural voices land.",
+    "veryClean": "{model} score {score} is very high, as in studio recordings and neural voices.",
+    "natural": "{model} score {score} is below the range typical of neural voices.",
+    "quickConfidence": "Quick mode uses one small model. Run the deeper check for a second opinion.",
+    "disagree": "The two models disagree: Quick says {quick}, Deeper says {deep}."
+  },
+  "caveat": "This is an automatic estimate of how natural and clean a voice sounds. It can't prove whether a voice is human or AI, and a good voice clone may not be detected. Don't use it for accusations or legal decisions."
+}
