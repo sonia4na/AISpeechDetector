@@ -1,3 +1,15 @@
+# Local planning docs (never committed)
+/docs/
+
+# Build output, model cache, Python tooling
+/dist/
+/build/
+tools/.venv/
+__pycache__/
+*.pyc
+test-results/
+playwright-report/
+
 # Logs
 logs
 *.log
